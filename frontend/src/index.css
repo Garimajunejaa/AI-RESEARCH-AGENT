@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+html, body, #root {
+  min-height: 100%;
+  height: 100%;
+  background-color: #0b1120;
+  color: #f8fafc;
+}
+
+body {
+  @apply antialiased font-sans bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white;
+}
+
+/* Custom scrollbars for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Print styles for clean PDF export */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; color: #0f172a !important; }
+  .print-area {
+    box-shadow: none !important;
+    border: 0 !important;
+    background: #fff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+  }
+  .print-area article,
+  .print-area > * {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border-color: #e2e8f0 !important;
+    background: #fff !important;
+    color: #0f172a !important;
+  }
+  .print-area .swot-card,
+  .print-area .chart-card,
+  .print-area .kpi-card,
+  .print-area .source-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-area h1, .print-area h2, .print-area h3, .print-area h4 {
+    color: #0f172a !important;
+  }
+  .print-area p, .print-area span, .print-area td, .print-area th {
+    color: #0f172a !important;
+  }
+  .print-area table {
+    border-color: #e2e8f0 !important;
+  }
+  .print-area th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+  .print-area td {
+    color: #0f172a !important;
+  }
+  .print-area a {
+    color: #1e40af !important;
+    text-decoration: underline;
+  }
+  .print-area .prose-invert,
+  .print-area .prose {
+    color: #0f172a !important;
+  }
+  .print-area .bg-slate-900,
+  .print-area .bg-slate-950,
+  .print-area .bg-indigo-600,
+  .print-area .bg-emerald-500,
+  .print-area .bg-rose-500,
+  .print-area .bg-sky-500,
+  .print-area .bg-amber-500,
+  .print-area .bg-slate-800,
+  .print-area .text-transparent {
+    background: transparent !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .print-area .text-white,
+  .print-area .text-slate-100 {
+    color: #0f172a !important;
+  }
+  .print-area .text-slate-300,
+  .print-area .text-slate-400,
+  .print-area .text-slate-500 {
+    color: #475569 !important;
+  }
+  .print-area .border-slate-800,
+  .print-area .border-slate-800\/50,
+  .print-area .border-slate-800\/30 {
+    border-color: #cbd5e1 !important;
+  }
+  @page {
+    margin: 0.75in;
+    size: A4;
+  }
+}
